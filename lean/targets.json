@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-131606-EFE7-oeis-a233172-six-column-diagonal-strip-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $n\\times 6$ arrays satisfying the rules below. Prove that for every integer $n\\ge 11$,\n\n$$\n\\begin{aligned}\na(n)={}&1216a(n-1)-303104a(n-2)-6553600a(n-3)\\\\\n       &+6056574976a(n-4)-287762808832a(n-5)-18622978195456a(n-6)\\\\\n       &+1482141674242048a(n-7)-15199648742375424a(n-8)\\\\\n       &-522417556774977536a(n-9)+5764607523034234880a(n-10).\n\\end{aligned}\n$$",
+          "title": "The OEIS A233172 recurrence conjecture for six-column arrays",
+          "value": "The recurrence determines all six-column counts from the first ten positive-height counts. It concerns horizontal edges and both diagonal directions in a single fixed-width strip."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $a(n)$ 为满足下述规则的 $n\\times 6$ 数组的个数。证明对每个整数 $n\\ge 11$，下式成立。\n\n$$\n\\begin{aligned}\na(n)={}&1216a(n-1)-303104a(n-2)-6553600a(n-3)\\\\\n       &+6056574976a(n-4)-287762808832a(n-5)-18622978195456a(n-6)\\\\\n       &+1482141674242048a(n-7)-15199648742375424a(n-8)\\\\\n       &-522417556774977536a(n-9)+5764607523034234880a(n-10).\n\\end{aligned}\n$$",
+          "title": "OEIS A233172 六列数组的递推猜想",
+          "value": "这条递推由前十个正高度的计数确定全部六列数组计数，适用于同时考虑水平与两个对角方向相邻关系的定宽条带。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A233172, FORMULA, the line beginning “Empirical: a(n) = 1216*a(n-1)”. See the entry name for the array rules and OFFSET (1,1) for the indexing.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited as the OEIS entry author. The empirical FORMULA line itself is unsigned and undated. TrureTuring proves the recurrence at every height at least eleven in the cited fixed declaration.",
+        "revision": "b5e2ee5fd5943fc42b19e67f0f5a0836ddf7170a",
+        "sha256": "c8173db076a082805f0703aba3b9fc77210effd215d33e56ca0c60b924bcefdd"
+      },
+      "state": "preparing",
+      "target_digest": "0a4dfa21c075d73a1014f60500051d339fef87668dad68d59cc4b8cff06674d3"
+    }
+  }
 }
