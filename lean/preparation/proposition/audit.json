@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first count used is height one. At height zero the filter would be empty because the first-row witness is impossible.",
+      "clause": "literal-six-column-count",
+      "conclusion": "The cardinality of the finite filter is precisely the sequence term used on both sides of the recurrence.",
+      "definitions": "Functions Fin n × Fin 6 → Fin 6 encode the labelled cell positions of n rows and six columns. The finite filter counts each valid normalized array once.",
+      "dependencies": "Mathlib supplies the finite domain and cardinality. OEIS NAME and OFFSET give the board and the starting index.",
+      "hypotheses": "Every array must satisfy the four conjuncts of hardinA233172Legal, and each cell has one of the six allowed values.",
+      "nonvacuity": "At height one the row 0, 1, 0, 1, 0, 1 satisfies the filter. Repeating it gives an example at every positive height.",
+      "quantifiers": "The source defines a count for each positive height. The Lean count is a function of natural height and the target uses only positive inputs.",
+      "scope_and_credit": "This is the literal width-six count in Hardin’s entry, with normalization expressed by the stated cell rules.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Height one has its unique first row. At height zero the existential has no witness and its count is outside the source indexing.",
+      "clause": "colour-range-and-top-left",
+      "conclusion": "The first conjunct makes the upper-left cell zero and the function type restricts every entry to the stated six values.",
+      "definitions": "Fin 6 represents the six cell values, and A (i, 0) evaluates the cell in the first column of that row.",
+      "dependencies": "The bound comes from the Fin types and the upper-left requirement is the first conjunct of hardinA233172Legal.",
+      "hypotheses": "Height is positive in the source and all arguments of the recurrence have positive height.",
+      "nonvacuity": "The alternating row beginning with zero gives a legal positive-height board when repeated.",
+      "quantifiers": "The domain covers every cell and the existential picks the unique index with row value zero in a positive-height board.",
+      "scope_and_credit": "The value range and upper-left normalization are explicit in OEIS A233172 NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Columns zero and five participate in the neighboring endpoint pairs. The list of starts stops at column four.",
+      "clause": "horizontal-bonds",
+      "conclusion": "The two values differ and their natural values have sum different from five, equivalent to excluding equality and the complement 5 minus the first value.",
+      "definitions": "The two Fin 6 columns are j.castSucc and j.succ, whose natural indices are j and j+1.",
+      "dependencies": "The equivalence with the complement exclusion uses the natural representatives between zero and five.",
+      "hypotheses": "Horizontal checks require a shared row and consecutive columns. Both values come from Fin 6.",
+      "nonvacuity": "In the alternating-row example every horizontal pair has distinct endpoints with sum one.",
+      "quantifiers": "Every row i and every starting column j in Fin 5 is tested, giving each pair of consecutive columns in that row.",
+      "scope_and_credit": "The horizontal condition is part of the edge rule in Hardin’s OEIS NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A board of height one has no applicable h. A board of larger height checks each consecutive row pair through the last row.",
+      "clause": "diagonal-bonds",
+      "conclusion": "Each diagonal pairing excludes equal values and a sum of five, as specified by diagonal and antidiagonal adjacency in NAME.",
+      "definitions": "The index ⟨i.val + 1, h⟩ is the next row. Swapping which of the two columns lies in row i gives the two diagonal directions.",
+      "dependencies": "The requirement uses the explicit two pairings in hardinA233172Legal and does not require a transfer representation.",
+      "hypotheses": "The next row must be in bounds and j in Fin 5 gives two valid consecutive columns.",
+      "nonvacuity": "Equal alternating rows have diagonal neighbors of different parity with values zero and one, so both constraints are satisfiable.",
+      "quantifiers": "For every row i with a next row within the board and every adjacent column pair, Lean checks the two cross-row pairings.",
+      "scope_and_credit": "OEIS NAME specifies both diagonal directions for every width-six board.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one there are no vertical pairs. At larger heights every equal-column pair is outside the bond tests.",
+      "clause": "vertical-adjacency",
+      "conclusion": "The predicate imposes no extra vertical distinctness or complementary-colour restriction.",
+      "definitions": "A vertical pair consists of cells in consecutive rows with the same column. Both cross-row pairs in the Lean definition change column.",
+      "dependencies": "The complete hardinA233172Legal predicate explicitly lists the bond tests alongside the corner and precedence conditions.",
+      "hypotheses": "Coordinate equality in a column does not create an edge under the list of directions in the OEIS NAME.",
+      "nonvacuity": "Repeating the same alternating row produces legal boards with vertically equal entries at every column.",
+      "quantifiers": "The legal predicate applies to every array and its list of checked edges ranges over horizontal pairs and the two diagonals.",
+      "scope_and_credit": "The source’s list of horizontal, diagonal and antidiagonal directions determines this absence of a vertical condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell admits no earlier witness. An occurrence in a later row can use a witness anywhere in a strictly earlier row.",
+      "clause": "earlier-one",
+      "conclusion": "Each triggered implication requires hardinA233172Prior A i j 1, which is exactly presence of an earlier one.",
+      "definitions": "The prior predicate orders cells first by row and then by column. An earlier row or an earlier column in the same row supplies the witness.",
+      "dependencies": "The anchored implication calls hardinA233172Prior, whose strict row-major witness definition is at the start of Target.lean.",
+      "hypotheses": "The first implication in the last legal-array conjunct has antecedent A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4.",
+      "nonvacuity": "The legal row 0, 1, 2, 0, 3, 1 has an earlier one for both two and three.",
+      "quantifiers": "Every cell carrying two, three or four must admit some strictly earlier cell carrying one.",
+      "scope_and_credit": "This checks the first precedence rule in Hardin’s entry with the row-major meaning confirmed by the archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A three before the first two fails the test, including in the first row. Arrays without three satisfy this implication.",
+      "clause": "earlier-two",
+      "conclusion": "A three has an earlier two in addition to meeting the same earlier-one condition as two and four.",
+      "definitions": "The prior predicate is lexicographic on row and column and checks that the witness entry equals two.",
+      "dependencies": "The witness test shares the earlier-position definition with the first precedence condition.",
+      "hypotheses": "The implication is activated by the current value three. Its separate requirement for an earlier one remains in force.",
+      "nonvacuity": "The legal row 0, 1, 2, 0, 3, 1 realizes both prior witnesses for three.",
+      "quantifiers": "Every occurrence of three is tested individually, with an existential witness at a strictly earlier position.",
+      "scope_and_credit": "The second precedence rule comes from the words “2 appearing before 3” in OEIS NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-height example uses only zero and one, so the constraints for two, three and four all have false antecedents.",
+      "clause": "absent-colours",
+      "conclusion": "Legal arrays can omit colours, as in the published examples, and a missing colour does not itself invalidate a board.",
+      "definitions": "A colour may be absent because the legal predicate never imposes surjectivity onto Fin 6.",
+      "dependencies": "The two precedence implications and the complete array predicate are sufficient to check this reading of the examples.",
+      "hypotheses": "A required earlier witness is conditional on an occurrence of its triggering colour.",
+      "nonvacuity": "OEIS EXAMPLE includes legal height-two arrays omitting some values, independently confirming that the condition is satisfiable as read.",
+      "quantifiers": "The source’s precedence rules apply to occurrences, and the Lean definition uses an implication at each cell.",
+      "scope_and_credit": "The archive records that a colour need not occur and the primary entry’s examples agree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same type applies at the lowest required height eleven and at every subsequent height.",
+      "clause": "integer-arithmetic",
+      "conclusion": "Lean uses ordinary signed subtraction and addition in ℤ for the expression in FORMULA.",
+      "definitions": "The explicit cast on the left sets the result type to ℤ. Natural counts on the right are used in that same integer arithmetic.",
+      "dependencies": "The equality and arithmetic type come from the cast and Mathlib’s natural-to-integer coercion.",
+      "hypotheses": "The empirical recurrence has negative as well as positive coefficients, and the counts themselves are nonnegative.",
+      "nonvacuity": "Each finite count is defined at every input of the formula, so the integer equation is an unconditional assertion.",
+      "quantifiers": "The integer equality is evaluated at every natural shift n in the target, which enumerates all required heights.",
+      "scope_and_credit": "Integer arithmetic is a faithful interpretation of the signed empirical formula from OEIS.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the mixed signs apply to heights ten down to one and give height eleven. Height zero never enters the recurrence.",
+      "clause": "universal-order-ten-recurrence",
+      "conclusion": "All ten coefficients, their signs and the corresponding lags agree with FORMULA. Lean states the positive integer equality.",
+      "definitions": "The left side is the literal count at m and the kth displayed right-hand term is the count at m − k.",
+      "dependencies": "The index translation follows OFFSET and the archive Statement echo. The fixed TrureTuring theorem proves this same equality.",
+      "hypotheses": "OFFSET starts the positive-height sequence at one, so the ten published predecessors all exist exactly from height eleven onward.",
+      "nonvacuity": "The assertion ranges over every natural shift and defined finite counts, with no premise that narrows the heights or assumes the equation.",
+      "quantifiers": "The binder ∀ n : ℕ represents all source heights m ≥ 11 by m = n + 11, with unique n = m − 11.",
+      "scope_and_credit": "The OEIS line is empirical, with no separate signature or date. The proof belongs to the cited TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c5f060fdd5ca85874c16aa52057fbc23cd8882e6531cbaabc200b1b02f208cb0",
+  "repository": "lean4human/L4H-20261210-131606-EFE7-oeis-a233172-six-column-diagonal-strip-recurrence",
+  "reviewer_operation": "site-review-ku0s_zKOxEO4LDi2odTa8GYqiS4qH1nm3mD_TUtA9s8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry contains one empirical recurrence for the width-six count. The clauses cover its NAME and OFFSET, the two precedence conditions and the absence of an occurrence requirement confirmed by EXAMPLE, and all ten signed terms of FORMULA. Width, colours, orientation, the first recurrence height, universal quantification and integer arithmetic are explicit in the frozen proposition and were checked against both decoded translations and the fixed Lean theorem. The empirical formula is unsigned and undated within the entry. The source scope stops at A233172.",
+  "source_digest": "c8173db076a082805f0703aba3b9fc77210effd215d33e56ca0c60b924bcefdd",
+  "target_id": "proposition"
+}

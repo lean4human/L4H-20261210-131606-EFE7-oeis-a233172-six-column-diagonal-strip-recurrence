@@ -24,6 +24,30 @@
           "value": "这条递推由前十个正高度的计数确定全部六列数组计数，适用于同时考虑水平与两个对角方向相邻关系的定宽条带。"
         }
       },
+      "review": {
+        "boundary_cases": "The first instance uses a(11) and a(10) down to a(1). At height one the diagonal checks are vacuous and each of the five horizontal bonds is tested.",
+        "correspondence": {
+          "conclusion": "The equality in ℤ has left side a(n + 11) and matches all ten signed coefficients for a(n + 10) through a(n + 1).",
+          "correspondence": "For source height m at least eleven, set n = m − 11. The kth predecessor is m − k = n + 11 − k, and each array condition translates to the corresponding Lean conjunct.",
+          "definitions": "The count filters functions Fin n × Fin 6 → Fin 6 by the corner, horizontal and diagonal exclusions, and strict row-major precedence conditions.",
+          "hypotheses": "Each height is a positive integer and recurrence heights begin at eleven, where all ten predecessors are in the published range. No other premise is assumed.",
+          "reviewer": "site-review-ku0s_zKOxEO4LDi2odTa8GYqiS4qH1nm3mD_TUtA9s8",
+          "scope": "This review covers the six-column recurrence. Related widths, the height-two row of the table, and the full two-parameter table are distinct source coordinates.",
+          "source_statement": "OEIS A233172 gives the literal array rules in NAME, OFFSET 1,1, and a single order-ten recurrence marked Empirical in FORMULA."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite sets, Fin and integer arithmetic. The existing proof is separately attributed to the fixed TrureTuring theorem.",
+        "domains": "Positive integer source heights are represented by natural counts at positive arguments. Labels are the six values of Fin 6 and the recurrence uses ℤ.",
+        "evidence": {
+          "audit_sha256": "0497dc2235eeebd76431af695a0956093d7ac365126fb83f8226e4af782b1115",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c5f060fdd5ca85874c16aa52057fbc23cd8882e6531cbaabc200b1b02f208cb0"
+        },
+        "nonvacuity": "The alternating row 0, 1, 0, 1, 0, 1 repeated at any positive height meets the corner, all edge exclusions and both precedence rules.",
+        "preparer": "site-publication-b5e2ee5fd5943fc42b19e67f0f5a0836ddf7170a",
+        "reviewer": "site-review-ku0s_zKOxEO4LDi2odTa8GYqiS4qH1nm3mD_TUtA9s8",
+        "source_sha256": "c8173db076a082805f0703aba3b9fc77210effd215d33e56ca0c60b924bcefdd",
+        "target_digest": "0a4dfa21c075d73a1014f60500051d339fef87668dad68d59cc4b8cff06674d3"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "b5e2ee5fd5943fc42b19e67f0f5a0836ddf7170a",
         "sha256": "c8173db076a082805f0703aba3b9fc77210effd215d33e56ca0c60b924bcefdd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0a4dfa21c075d73a1014f60500051d339fef87668dad68d59cc4b8cff06674d3"
     }
   }
